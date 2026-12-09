@@ -1,0 +1,4 @@
+.tmp/
+*.psd
+.DS_Store
+Thumbs.db

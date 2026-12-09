@@ -1,0 +1,547 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1f1f1f">
+  <meta name="description" content="Uzair Chaudhry — Meta Ads, graphic design, video editing, and WordPress development.">
+  <title>Uzair Chaudhry — Digital Marketing &amp; Creative</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy: #10131a;
+      --warm: #f6f4ef;
+      --gold: #c18b55;
+      --cool: #adb6c2;
+      --bg: var(--navy);
+      --surface: #191e27;
+      --surface-raised: #242a34;
+      --line: #343b47;
+      --text: var(--warm);
+      --muted: var(--cool);
+      --accent: var(--gold);
+      --accent-ink: var(--navy);
+      --blue: var(--cool);
+      --content: 1160px;
+      --sans: "Plus Jakarta Sans", "Segoe UI", sans-serif;
+      --display: "Outfit", "Segoe UI", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+    body { margin: 0; background: var(--bg); color: var(--text); font: 400 16px/1.7 var(--sans); }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; }
+    .wrap { width: min(var(--content), calc(100% - 48px)); margin-inline: auto; }
+    .eyebrow { color: var(--accent); font-size: .7rem; font-weight: 600; letter-spacing: .15em; text-transform: uppercase; }
+    .section { padding: 104px 0; border-top: 1px solid var(--line); }
+    .section-head { display: flex; align-items: end; justify-content: space-between; gap: 32px; margin-bottom: 38px; }
+    .section-head h2 { margin: 12px 0 0; font: 500 clamp(1.9rem, 4.2vw, 2.8rem)/1.16 var(--display); letter-spacing: -.045em; }
+    .section-head p { max-width: 410px; margin: 0; color: var(--muted); }
+    h1, h2, h3, p { overflow-wrap: anywhere; }
+
+    .topline { border-bottom: 1px solid var(--line); color: var(--muted); font-size: .75rem; background: var(--navy); }
+    .topline .wrap { min-height: 36px; display: flex; justify-content: space-between; align-items: center; }
+    .topline strong { color: var(--accent); font-weight: 600; }
+    header { position: sticky; z-index: 10; top: 0; background: rgb(16 19 26 / 94%); border-bottom: 1px solid var(--line); backdrop-filter: blur(14px); }
+    .nav { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { display: inline-flex; align-items: center; gap: 11px; font: 600 1rem var(--display); letter-spacing: -.035em; }
+    .brand-mark { display: grid; width: 36px; height: 36px; place-items: center; border: 0; border-radius: 8px; background: linear-gradient(145deg, #e1ae76, #b86d3f); color: #17191e; font: 700 .8rem var(--display); box-shadow: 0 4px 16px rgb(193 139 85 / 20%); }
+    .brand-name em { color: #d39a65; font-style: normal; font-weight: 500; }
+    .nav-links { display: flex; align-items: center; gap: 30px; color: #d5dae2; font-size: .88rem; }
+    .nav-links a:hover, .footer-links a:hover { color: var(--accent); }
+    .nav-cta, .button { min-height: 46px; display: inline-flex; justify-content: center; align-items: center; gap: 10px; padding: 0 18px; border: 1px solid var(--accent); border-radius: 6px; background: linear-gradient(135deg, #d4a16b, #bd7c49); color: #17191e; font-weight: 600; font-size: .88rem; box-shadow: 0 5px 18px rgb(193 139 85 / 19%); transition: transform .2s ease, background .2s ease, border-color .2s ease, box-shadow .2s ease; }
+    .nav-cta:hover, .button:hover { transform: translateY(-2px); background: linear-gradient(135deg, #e4b681, #ce8a55); border-color: #e1aa72; box-shadow: 0 0 24px rgb(193 139 85 / 36%); }
+    .button.secondary { border-color: #657184; color: var(--text); background: transparent; }
+    .button.secondary:hover { transform: translateY(-2px); border-color: var(--accent); color: #e0ad79; background: #191d25; box-shadow: 0 0 20px rgb(193 139 85 / 22%); }
+    a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+    .menu-toggle { display: none; width: 42px; height: 42px; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); color: var(--text); transition: border-color .2s, box-shadow .2s; }
+    .menu-toggle:hover { border-color: var(--accent); box-shadow: 0 0 14px rgb(193 139 85 / 22%); }
+
+    .hero { position: relative; overflow: hidden; padding: 88px 0 70px; background: radial-gradient(ellipse 68% 100% at 91% 17%, rgb(193 139 85 / 17%), transparent 62%), radial-gradient(ellipse 54% 82% at 74% 100%, rgb(47 62 79 / 38%), transparent 73%), linear-gradient(118deg, #0b0d12 0%, #111720 56%, #1a2532 100%); }
+    .hero::before { position: absolute; z-index: 0; top: -30%; right: -8%; width: min(60vw, 690px); aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle, rgb(193 139 85 / 11%), transparent 69%); filter: blur(12px); pointer-events: none; content: ""; }
+    .hero-grid { position: relative; z-index: 1; display: grid; grid-template-columns: 1.08fr .92fr; align-items: center; gap: 58px; }
+    .availability { display: inline-flex; align-items: center; gap: 9px; margin-bottom: 22px; color: var(--cool); font-size: .8rem; }
+    .availability::before { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); content: ""; }
+    h1 { max-width: 700px; margin: 0; font: 600 clamp(3rem, 6.2vw, 5.15rem)/1.06 var(--display); letter-spacing: -.055em; }
+    h1 span { background: linear-gradient(110deg, #e2b37d, #bd7548); color: transparent; background-clip: text; -webkit-background-clip: text; }
+    .hero-copy { max-width: 580px; margin: 24px 0 28px; color: var(--cool); font-size: 1.02rem; line-height: 1.75; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .hero-note { display: flex; align-items: center; gap: 11px; margin-top: 32px; color: var(--muted); font-size: .8rem; }
+    .avatars { display: flex; padding-left: 3px; }
+    .avatars i { width: 25px; height: 25px; margin-left: -3px; border: 2px solid var(--bg); border-radius: 50%; background: #657184; }
+    .avatars i:nth-child(2) { background: #7b8798; }
+    .avatars i:nth-child(3) { background: #a7b2c3; }
+    .hero-art { position: relative; min-height: 390px; display: grid; place-items: center; }
+    .orbit { display: none; }
+    .orbit::before, .orbit::after { position: absolute; border: 1px solid #29364a; border-radius: 50%; content: ""; }
+    .orbit::before { inset: 28px; }.orbit::after { inset: 58px; }
+    .orbit-dot { position: absolute; top: 12%; left: 17%; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
+    .dashboard { position: relative; width: min(100%, 410px); padding: 8px 0 8px 22px; border: 0; border-left: 1px solid var(--accent); border-radius: 0; background: transparent; }
+    .dash-top { display: flex; align-items: center; justify-content: space-between; padding-bottom: 17px; border-bottom: 1px solid var(--line); color: var(--muted); font-size: .72rem; }
+    .dash-label { color: var(--text); font-weight: 500; }
+    .dash-badge { padding: 0; border: 0; border-radius: 0; color: #ddc99f; }
+    .dash-number { margin-top: 21px; font: 500 1.8rem/1.25 var(--display); letter-spacing: -.04em; }
+    .dash-caption { color: var(--muted); font-size: .78rem; }
+    .chart { height: 100px; margin-top: 20px; overflow: hidden; }
+    .chart svg { width: 100%; height: 100%; }
+    .dash-stats { display: grid; grid-template-columns: repeat(3,1fr); gap: 10px; margin-top: 16px; }
+    .dash-stats div { padding: 10px 8px 0 0; border-top: 1px solid #344052; }
+    .dash-stats b { display: block; font: 500 .95rem var(--display); }
+    .dash-stats span { color: var(--muted); font-size: .65rem; }
+    .float-tag { position: absolute; right: 0; bottom: 7px; padding: 0; border: 0; border-radius: 0; background: transparent; color: #ddc99f; font-size: .72rem; }
+
+    .trust { padding: 23px 0; border-block: 1px solid var(--line); background: #151920; }
+    .trust-inner { display: flex; align-items: center; justify-content: space-between; gap: 25px; }
+    .trust-label { color: var(--muted); font-size: .75rem; }
+    .platforms { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: clamp(22px,5vw,65px); color: #d8dce3; font: 500 .88rem var(--display); }
+    .platforms span:nth-child(n) { color: inherit; }
+
+    .section[aria-labelledby="proof-title"], #work { --text: var(--navy); --muted: #586477; --line: #d8d9d3; --surface: #fff; --surface-raised: #eeeee9; --accent: #8c7045; --accent-ink: var(--navy); border-color: var(--line); background: var(--warm); color: var(--text); }
+    #approach, #faq { --text: var(--navy); --muted: #586477; --line: #d8d9d3; --surface: #fff; --surface-raised: #eeeee9; --accent: #8c7045; --accent-ink: var(--navy); border-color: var(--line); background: var(--warm); color: var(--text); }
+    #services, #about { --line: #3b414a; background: var(--navy); color: var(--text); }
+    #services { --muted: #c4c8ce; --line: #3b414a; background: #11151b; }
+    #services .eyebrow { color: #d29a67; }
+    #services .service { border-color: #3c434d; background: #191e26; }
+    #services .service:hover, #services .service:focus-within { z-index: 3; transform: translateY(-8px) scale(1.06); border-color: #cf925e; background: #242a33; box-shadow: 0 20px 42px rgb(0 0 0 / 44%), 0 0 18px rgb(193 139 85 / 12%); }
+    #services .service p { color: #c3c8d0; }
+    #services .service ul { color: #e0e2e5; }
+    #services .service li::before { color: #d19a68; }
+    #services .service-icon { width: 46px; height: 46px; border-color: #755c46; background: #211e1c; color: #dda874; }
+    #services .service-meta .service-icon { border-color: #eaf2ff; background: #eaf2ff; color: #0866ff; }
+    #services .service:hover .service-icon, #services .service:focus-within .service-icon { border-color: #d29a67; background: #2a241f; color: #e1ad79; }
+    #services .service-meta:hover .service-icon, #services .service-meta:focus-within .service-icon { border-color: #eaf2ff; background: #eaf2ff; color: #0866ff; }
+    .proof-strip { display: grid; grid-template-columns: repeat(4,1fr); border: 1px solid var(--line); border-radius: 2px; overflow: visible; }
+    .proof-item { position: relative; min-height: 146px; padding: 24px; border-right: 1px solid var(--line); background: var(--surface); transition: transform .22s ease, border-color .22s ease, background-color .22s ease, box-shadow .22s ease; }
+    .proof-item:hover { z-index: 1; transform: translateY(-6px) scale(1.045); border-color: var(--accent); background: var(--surface-raised); box-shadow: 0 12px 28px rgb(3 9 20 / 18%); }
+    .proof-item:last-child { border-right: 0; }
+    .proof-item strong { display: block; color: var(--text); font: 500 1.9rem/1.2 var(--display); letter-spacing: -.045em; }
+    .proof-item span { display: block; margin-top: 8px; color: var(--muted); font-size: .82rem; }
+    .proof-item small { color: #667184; font-size: .68rem; }
+
+    .filters { display: flex; flex-wrap: wrap; gap: 10px; margin: -12px 0 25px; }
+    .filter { min-height: 42px; display: inline-flex; align-items: center; gap: 11px; padding: 8px 16px; border: 1px solid #d5d6d0; border-radius: 999px; background: rgb(255 255 255 / 58%); color: #596579; cursor: pointer; font-size: .8rem; font-weight: 500; transition: color .18s ease, background-color .18s ease, border-color .18s ease, box-shadow .18s ease, transform .18s ease; }
+    .filter:hover { transform: translateY(-1px); border-color: #a88b64; background: #f1ede5; color: #443b2e; }
+    .filter[aria-pressed="true"] { border-color: #b98654; background: #111720; color: #f6f4ef; box-shadow: 0 4px 13px rgb(17 23 32 / 12%),0 0 0 1px rgb(193 139 85 / 12%); }
+    .filter-count { color: #7a8492; font-size: .7rem; font-weight: 500; }
+    .filter[aria-pressed="true"] .filter-count { color: #dfad75; }
+    .case-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 16px; }
+    .video-sample { min-width:0;overflow:hidden;border:1px solid var(--line);background:var(--surface); }
+    .video-sample video { display:block;width:100%;height:auto;max-height:none;aspect-ratio:16/9;object-fit:cover;background:#0b0d11; }
+    .video-grid-vertical { grid-template-columns:repeat(3,minmax(0,1fr)); }
+    .video-grid-vertical .video-sample video { aspect-ratio:9/16; }
+    .video-grid-portrait { grid-template-columns:repeat(4,minmax(0,1fr)); }
+    .video-grid-portrait .video-sample video { aspect-ratio:4/5; }
+    .video-grid-landscape { grid-template-columns:repeat(2,minmax(0,1fr)); }
+    .video-grid-landscape .video-sample video { aspect-ratio:16/9; }
+    .video-grid-square { grid-template-columns:minmax(0,360px); }
+    .video-grid-square .video-sample video { aspect-ratio:1; }
+    .video-format { margin-top:26px; }
+    .video-format-head { display:flex;align-items:baseline;gap:12px;margin-bottom:12px; }
+    .video-format-head h4 { margin:0;color:var(--text);font:500 1rem/1.3 var(--display); }
+    .video-format-head span { color:var(--muted);font-size:.72rem; }
+    @media(max-width:900px) { .video-grid-vertical,.video-grid-portrait { grid-template-columns:repeat(3,minmax(0,1fr)); } }
+    @media(max-width:600px) { .video-grid-vertical,.video-grid-portrait { grid-template-columns:repeat(2,minmax(0,1fr)); }.video-grid-landscape,.video-grid-square { grid-template-columns:1fr; } }
+    .video-sample-caption { display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 15px;color:var(--muted);font-size:.78rem; }
+    .video-sample-caption strong { color:var(--text);font-weight:500; }
+    .video-sample-caption span { color:var(--accent);font-size:.68rem; }
+    .case-group { margin-top: 18px; padding: 20px 0 0; border-top: 1px solid var(--line); scroll-margin-top:96px; }
+    .case-group > summary { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 0 42px 18px 0; cursor: pointer; list-style: none; }
+    .case-group > summary::-webkit-details-marker { display: none; }
+    .case-group > summary::after { display: none; }
+    .case-group-title { display: flex; align-items: baseline; gap: 14px; margin: 0; font: 500 1.35rem var(--display); letter-spacing: -.025em; }
+    .case-group-title span { color: #687486; font: 400 .74rem var(--sans); letter-spacing: 0; }
+    .group-count { margin-left: auto; color: #687486; font-size: .72rem; white-space: nowrap; }
+    .group-arrow { position: absolute; top: 0; right: 4px; width: 30px; height: 30px; display: grid; place-items: center; border: 1px solid #c5c7c0; border-radius: 50%; color: #795f3b; font-size: 1rem; transition: transform .22s ease,background .22s ease; }
+    .case-group[open] > summary .group-arrow { transform: rotate(180deg); background: #ece7dd; }
+    .case-grid .case-extra { display: none; }
+    .case-grid[data-expanded="true"] .case-extra { display: block; }
+    .show-projects { width: max-content; max-width: 100%; min-height: 58px; display: flex; align-items: center; gap: 20px; margin: 24px auto 2px; padding: 8px 9px 8px 22px; border: 1px solid #d1ad78; border-radius: 999px; background: linear-gradient(115deg,#dfbd87 0%,#c6a06a 54%,#b88856 100%); color: #111720; cursor: pointer; font: 700 .84rem var(--sans); box-shadow: 0 0 0 1px rgb(193 139 85 / 17%),0 8px 22px rgb(102 75 42 / 17%),0 0 22px rgb(193 139 85 / 23%),inset 0 1px rgb(255 255 255 / 40%); transition: transform .2s ease,border-color .2s ease,filter .2s ease,box-shadow .2s ease; }
+    .show-projects:hover { transform: translateY(-3px); border-color: #dfbd87; filter: brightness(1.04); box-shadow: 0 0 0 1px rgb(193 139 85 / 25%),0 13px 26px rgb(102 75 42 / 23%),0 0 30px rgb(193 139 85 / 34%),inset 0 1px rgb(255 255 255 / 48%); }
+    .show-projects:focus-visible { outline: 2px solid #c18b55; outline-offset: 4px; }
+    .show-projects-count { margin-left: auto; color: rgb(17 23 32 / 72%); font-size: .69rem; font-weight: 500; }
+    .show-projects-icon { width: 40px; height: 40px; display: grid; place-items: center; border: 1px solid rgb(17 23 32 / 17%); border-radius: 50%; background: rgb(255 255 255 / 30%); color: #111720; transition: transform .22s ease,background .22s ease,color .22s ease; }
+    .show-projects-icon svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+    .show-projects[aria-expanded="true"] .show-projects-icon { transform: rotate(180deg); background: rgb(255 255 255 / 45%); }
+    .case { display: block; position: relative; overflow: hidden; border: 1px solid var(--line); border-radius: 2px; background: var(--surface); color: inherit; transition: transform .24s ease, border-color .24s ease, box-shadow .24s ease; }
+    .case:hover { z-index: 1; transform: translateY(-4px) scale(1.025); border-color: var(--accent); box-shadow: 0 16px 34px rgb(3 9 20 / 18%); }
+    .case-visual { min-height: 132px; position: relative; display: flex; align-items: end; overflow: hidden; padding: 16px; background: linear-gradient(130deg,#202630,#34302d); }
+    .case:nth-child(2) .case-visual { background: #292d32; }
+    .case:nth-child(3) .case-visual { background: #352d26; }
+    .case:nth-child(4) .case-visual { background: #2d2930; }
+    .case-visual::after { position: absolute; top: 16px; left: 16px; width: 48px; height: 48px; display: grid; place-items: center; border: 1px solid rgb(225 174 118 / 45%); border-radius: 7px; background: rgb(16 19 26 / 78%); color: #e2b37d; content: attr(data-mark); font: 600 .84rem/1 var(--display); letter-spacing: -.04em; }
+    .case-stamp { position: relative; z-index: 1; padding: 5px 8px; border: 1px solid #a7b2c355; border-radius: 2px; background: #151920; color: #e5e8e4; font-size: .67rem; }
+    .case-icon { position: absolute; z-index: 1; top: 20px; right: 20px; width: 42px; height: 42px; display: grid; place-items: center; border: 1px solid rgb(209 154 104 / 65%); color: #e1b482; background: rgb(17 20 26 / 68%); transition: transform .24s ease, background-color .24s ease; }
+    .case-icon svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+    .case:hover .case-icon { transform: translateY(-3px); background: rgb(17 24 39 / 78%); }
+    #work .case-note { color: #687486; }
+    #work .case-meta { color: #586477; }
+    .case-body { padding: 22px; }
+    .web-case { min-height: 280px; display:flex; flex-direction:column; background:linear-gradient(180deg,#252827 0,#202221 100%); }
+    .web-case-rail { display:flex;justify-content:space-between;gap:14px;padding:18px 22px;border-bottom:1px solid #3c413f;color:#aeb8b2;font-size:.67rem;letter-spacing:.08em;text-transform:uppercase; }
+    .web-case .case-body { flex:1;display:flex;flex-direction:column;align-items:flex-start;padding:22px; }
+    .web-case h3 { margin-top:11px; }
+    .web-case .case-body p { max-width:54ch; }
+    .web-tags { display:flex;flex-wrap:wrap;gap:7px;margin-top:17px; }
+    .web-tags span { padding:5px 9px;border:1px solid #444b47;border-radius:999px;color:#c1c9c4;font-size:.66rem; }
+    .web-links { display:flex;flex-wrap:wrap;gap:18px;margin-top:auto;padding-top:19px; }
+    .web-links a { color:#54e6a8;font-size:.76rem;font-weight:600; }
+    .web-links a:hover { color:#a1f4cf; }
+    .case-meta { display: flex; justify-content: space-between; gap: 12px; color: var(--muted); font-size: .72rem; }
+    .case h3 { margin: 12px 0 7px; font: 500 1.22rem/1.38 var(--display); letter-spacing: -.03em; }
+    .case-body p { margin: 0; color: var(--muted); font-size: .87rem; }
+    .case-metrics { display: grid; grid-template-columns: repeat(3,1fr); gap: 8px; margin-top: 22px; padding-top: 17px; border-top: 1px solid var(--line); }
+    .case-metrics b { display: block; color: var(--text); font: 500 1.02rem var(--display); }
+    .case-metrics span { color: var(--muted); font-size: .68rem; }
+    .case-note { display: inline-block; margin-top: 12px; color: #687486; font-size: .66rem; }
+    .case-open { display: inline-flex; align-items: center; gap: 8px; margin-top: 15px; color: #795f3b; font-size: .76rem; font-weight: 600; }
+    .proof-pending { min-height: 110px; display: grid; place-items: center; padding: 18px; border: 1px dashed #c3c5bf; background: linear-gradient(135deg,#efeee9,#f8f7f3); color: #687486; text-align: center; font-size: .78rem; }
+
+    .services-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 14px; }
+    .service { position: relative; z-index: 0; padding: 25px; border: 1px solid #46536a; border-radius: 2px; background: #1b2a40; transition: transform .24s ease, border-color .24s ease, background-color .24s ease, box-shadow .24s ease; }
+    .service:hover, .service:focus-within { z-index: 1; transform: translateY(-8px) scale(1.045); border-color: var(--accent); background: #263850; box-shadow: 0 18px 36px rgb(3 9 20 / 38%); }
+    .service-icon { display: grid; width: 40px; height: 40px; place-items: center; border: 1px solid #66583f; border-radius: 2px; color: var(--accent); font-size: 1.1rem; transition: transform .22s ease, background-color .22s ease; }
+    .service-icon svg { width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+    .service:hover .service-icon, .service:focus-within .service-icon { transform: translateY(-2px); background: rgb(198 165 107 / 10%); }
+    .service h3 { margin: 21px 0 8px; font: 500 1.08rem var(--display); }
+    .service p { margin: 0; color: var(--muted); font-size: .85rem; }
+    .service ul { margin: 18px 0 0; padding: 0; list-style: none; color: #c5cbd0; font-size: .8rem; }
+    .service li { padding: 6px 0; }.service li::before { margin-right: 8px; color: var(--accent); content: "↗"; }
+
+    .process { display: grid; grid-template-columns: repeat(4,1fr); gap: 0; border: 1px solid var(--line); border-radius: 2px; overflow: hidden; background: #fff; }
+    .step { min-height: 210px; padding: 24px; border-right: 1px solid var(--line); }
+    .step:last-child { border: 0; }
+    .step-num { color: var(--accent); font: 500 .82rem var(--display); }
+    .step h3 { margin: 28px 0 8px; font: 500 1rem var(--display); }
+    .step p { margin: 0; color: var(--muted); font-size: .8rem; }
+
+    .about-grid { display: grid; grid-template-columns: .8fr 1.2fr; gap: 60px; align-items: center; }
+    .portrait-card { aspect-ratio: 1 / 1; display: grid; place-items: center; overflow: hidden; border: 1px solid var(--line); border-radius: 2px; background: #1b2739; }
+    .portrait-image { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center 18%; }
+    .portrait-placeholder { display: grid; width: 132px; height: 132px; place-items: center; border: 1px solid #806b48; border-radius: 50%; background: #202b3b; color: var(--accent); font: 500 2.1rem var(--display); }
+    .about-copy h2 { margin: 12px 0 18px; font: 500 clamp(1.9rem,3.8vw,2.7rem)/1.16 var(--display); letter-spacing: -.045em; }
+    .about-copy p { color: var(--muted); }
+    .about-details { display: grid; grid-template-columns: repeat(2,1fr); gap: 12px; margin-top: 24px; }
+    .about-details div { padding: 12px 0; border-top: 1px solid var(--line); color: #c7cdd1; font-size: .8rem; }
+    .about-details b { display: block; margin-bottom: 3px; color: var(--text); font: 500 .72rem var(--display); }
+
+    .faq-list { max-width: 820px; margin: auto; border-top: 1px solid var(--line); }
+    details { border-bottom: 1px solid var(--line); }
+    summary { position: relative; padding: 20px 38px 20px 0; cursor: pointer; font: 500 1rem var(--display); list-style: none; }
+    summary::-webkit-details-marker { display: none; }
+    summary::after { position: absolute; right: 5px; color: var(--accent); content: "+"; font: 400 1.5rem var(--sans); }
+    details[open] summary::after { content: "−"; }
+    details p { max-width: 720px; margin: 0 0 20px; color: var(--muted); font-size: .88rem; }
+
+    .contact { padding: 88px 0; border-top: 1px solid var(--line); background: var(--navy); }
+    .contact-card { display: flex; align-items: center; justify-content: space-between; gap: 36px; }
+    .contact h2 { max-width: 670px; margin: 12px 0; font: 500 clamp(2.1rem,4.5vw,3.5rem)/1.14 var(--display); letter-spacing: -.05em; }
+    .contact p { max-width: 510px; margin: 0; color: var(--muted); }
+    .contact-actions { display: flex; flex-direction: column; gap: 11px; min-width: 200px; }
+    footer { padding: 28px 0; border-top: 1px solid var(--line); color: var(--muted); font-size: .76rem; }
+    .footer-inner { display: flex; justify-content: space-between; align-items: center; gap: 20px; }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 20px; }
+
+    [data-reveal] { opacity: 0; transform: translateY(18px); transition: opacity .65s ease, transform .65s ease; }
+    [data-reveal].visible { opacity: 1; transform: translateY(0); }
+    @media (prefers-reduced-motion: reduce) { *,*::before,*::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; } [data-reveal] { opacity: 1; transform: none; } }
+    @media (max-width: 860px) {
+      .nav-links { display: none; position: absolute; top: 75px; left: 0; right: 0; padding: 18px 24px 22px; border-bottom: 1px solid var(--line); background: var(--navy); flex-direction: column; align-items: stretch; gap: 16px; }
+      .nav-links.open { display: flex; }.menu-toggle { display: inline-grid; place-items: center; }.nav-cta { margin-left: auto; }
+      .hero-grid { grid-template-columns: 1fr; gap: 18px; }.hero-art { min-height: 340px; }
+      .services-grid { grid-template-columns: 1fr 1fr; }.process { grid-template-columns: 1fr 1fr; }.step:nth-child(2) { border-right: 0; }.step:nth-child(-n+2) { border-bottom: 1px solid var(--line); }
+      .about-grid { grid-template-columns: 1fr 1fr; gap: 28px; }
+    }
+    @media (max-width: 600px) {
+      .wrap { width: min(var(--content), calc(100% - 32px)); }.section { padding: 76px 0; }.section-head { display: block; margin-bottom: 30px; }.section-head p { margin-top: 14px; }
+      .topline .wrap { justify-content: center; }.topline .wrap span:last-child { display: none; }
+      .nav { min-height: 66px; gap: 10px; }.nav-links { top: 65px; }.nav-cta { min-height: 39px; padding-inline: 11px; font-size: .75rem; }
+      .hero { padding: 72px 0 52px; } h1 { font-size: clamp(2.9rem,14vw,4.6rem); }.hero-copy { font-size: .98rem; }
+      .hero-art { min-height: 280px; }.orbit { width: 270px; }.dashboard { padding-left: 15px; }.dash-number { font-size: 1.7rem; }.float-tag { right: 0; bottom: 2px; }
+      .trust-inner { display: block; }.platforms { justify-content: flex-start; margin-top: 14px; gap: 22px; font-size: .8rem; }
+      .proof-strip { grid-template-columns: 1fr 1fr; }.proof-item { min-height: 118px; padding: 18px; }.proof-item:nth-child(2) { border-right: 0; }.proof-item:nth-child(-n+2) { border-bottom: 1px solid var(--line); }.proof-item strong { font-size: 1.7rem; }
+      .case-grid, .services-grid { grid-template-columns: 1fr; }.case-visual { min-height: 118px; }.process { grid-template-columns: 1fr; }.step { min-height: 0; border-right: 0; border-bottom: 1px solid var(--line); }.step:nth-child(2) { border-bottom: 1px solid var(--line); }.step:last-child { border-bottom: 0; }.step h3 { margin-top: 14px; }
+      .about-grid { grid-template-columns: 1fr; }.portrait-card { width: min(100%, 440px); margin-inline: auto; }.about-details { grid-template-columns: 1fr 1fr; }
+      .contact-card { display: block; }.contact-actions { margin-top: 25px; }.footer-inner { align-items: flex-start; flex-direction: column; }
+    }
+    :root { color-scheme:dark; --navy:#1f1f1f;--warm:#f4f4f2;--gold:#21df91;--cool:#a7adb2;--bg:#1f1f1f;--surface:#252525;--surface-raised:#2d2d2d;--line:#424242;--text:#f4f4f2;--muted:#a7adb2;--accent:#21df91;--accent-ink:#101512;--accent-gradient:linear-gradient(120deg,#49efae,#20df91 54%,#00b879);--sans:"DM Sans","Segoe UI",sans-serif;--display:"DM Sans","Segoe UI",sans-serif; }
+    body { background:#1f1f1f;color:var(--text); }
+    .portfolio-shell { width:min(1920px,100%);min-height:100vh;margin:auto;padding:24px;display:grid;grid-template-columns:minmax(285px,350px) minmax(0,1fr);gap:clamp(24px,3.4vw,62px);align-items:start; }
+    .profile-panel { position:sticky;top:24px;min-height:calc(100vh - 48px);display:flex;flex-direction:column;padding:clamp(22px,2vw,34px);border:1px solid #4b4b4b;border-radius:30px;background:#202020;box-shadow:0 18px 50px #0002; }
+    .profile-top { display:flex;align-items:center;justify-content:space-between;gap:14px; }
+    .profile-kicker { font-size:.61rem;font-weight:600;letter-spacing:.14em;background:var(--accent-gradient);color:transparent;background-clip:text;-webkit-background-clip:text; }
+    .profile-top h2 { margin:5px 0 0;font:500 1.5rem/1.2 var(--display);letter-spacing:-.045em; }
+    .profile-top h2 span,.brand-name em { background:var(--accent-gradient);color:transparent;background-clip:text;-webkit-background-clip:text; }
+    .profile-monogram { width:37px;height:37px;display:grid;place-items:center;border:1px solid #42e8a4;border-radius:50%;color:#54e9a7;font-size:.69rem; }
+    .profile-photo-wrap { width:100%;aspect-ratio:1;margin:22px 0 15px;overflow:hidden;border-radius:24px;background:#303030; }
+    .profile-photo { width:100%;height:100%;display:block;object-fit:cover;object-position:center 18%;filter:grayscale(1) contrast(1.04); }
+    .profile-role { margin:0 0 14px;color:#f0f0ef;font-size:.9rem;font-weight:500; }
+    .profile-contact { display:grid;gap:5px;color:var(--muted);font-size:.78rem; }.profile-contact a { color:#e1e2df;overflow-wrap:anywhere; }
+    .profile-bottom { display:flex;justify-content:space-between;gap:10px;margin-top:auto;padding-top:24px;color:#8f9496;font-size:.68rem; }
+    .profile-cta { min-height:52px;display:flex;align-items:center;justify-content:space-between;margin-top:20px;padding:0 19px;border:1px solid #56e8ac;border-radius:999px;background:var(--accent-gradient);color:#111713;font-size:.87rem;font-weight:600;box-shadow:0 7px 25px #20df9138;transition:.22s; }
+    .profile-cta:hover { transform:translateY(-2px);box-shadow:0 10px 32px #20df9157; }
+    .page-content { min-width:0;overflow:hidden; }.topline,header { background:#1f1f1f; }header { background:#1f1f1ff0; }
+    .topline .wrap,.nav,.hero .wrap,.trust .wrap,.section .wrap,.contact .wrap,footer .wrap { width:min(1160px,calc(100% - 48px)); }
+    .intro-chip { min-height:42px;display:inline-flex;align-items:center;gap:10px;padding:0 16px;border:1px solid #555;border-radius:999px;color:#ededeb;font-size:.74rem; }.intro-chip span { color:#43e7a3; }
+    .brand-mark,.nav-cta,.button { background:var(--accent-gradient);color:#111713;box-shadow:0 6px 24px #20df9133; }
+    .nav-cta,.button { border-color:transparent;border-radius:999px; }.nav-cta:hover,.button:hover { background:var(--accent-gradient);box-shadow:0 0 30px #20df9159; }
+    .button.secondary { border:1px solid #555;background:transparent;color:#f1f1ef;box-shadow:none; }.button.secondary:hover { border-color:#42e8a4;color:#54e9a7;background:#252525; }
+    .hero { background:radial-gradient(ellipse 48% 78% at 91% 12%,#18bc7921,transparent 70%),linear-gradient(120deg,#1f1f1f,#222 56%,#1c2521); }.hero::before { background:radial-gradient(circle,#20df911f,transparent 70%); }
+    h1 span { background:var(--accent-gradient);color:transparent;background-clip:text;-webkit-background-clip:text; }.availability::before { background:var(--accent-gradient); }
+    .hero-focus { width:min(100%,420px);margin-left:auto;border-left:1px solid #484848; }.hero-focus-label { display:block;margin-bottom:16px;color:#4ce7a7;font-size:.65rem;letter-spacing:.14em; }
+    .hero-focus-line { display:grid;grid-template-columns:34px 1fr;gap:3px 12px;padding:16px 0;border-top:1px solid #3d3d3d; }.hero-focus-line b { grid-row:span 2;color:#44e6a1;font-size:.69rem;font-weight:500; }.hero-focus-line span { font-size:1.03rem;font-weight:500; }.hero-focus-line small { color:var(--muted);font-size:.75rem; }
+    .scroll-cue { display:flex;align-items:center;gap:12px;margin-top:30px;color:#aeb2b1;font-size:.64rem;letter-spacing:.13em; }.scroll-cue b { width:35px;height:35px;display:grid;place-items:center;border:1px solid #555;border-radius:50%;color:#4ce7a7; }
+    .trust { background:#242424; }
+    .section[aria-labelledby="proof-title"],#work,#approach,#faq,#services,#about { --text:#f4f4f2;--muted:#a7adb2;--line:#414141;--surface:#252525;--surface-raised:#2d2d2d;--accent:#36e3a0;--accent-ink:#101512;border-color:#414141;background:#1f1f1f;color:#f4f4f2; }
+    #services { background:#222; }#services .eyebrow { color:#42e5a0; }#services .service,#services .service-meta { border-color:#464646;background:#282828; }
+    #services .service:hover,#services .service:focus-within { transform:translateY(-7px) scale(1.035);border-color:#42e5a0;background:#303330;box-shadow:0 18px 40px #0006,0 0 20px #20df911a; }
+    #services .service p,#services .service ul { color:#c3c6c4; }#services .service-icon,#services .service-meta .service-icon { border-color:#397b60;background:#1d2b24;color:#43e6a1; }
+    .proof-strip,.process { border-color:#444;background:#242424; }.proof-item,.step { border-color:#444;background:#242424; }.proof-item:hover { background:#2c302e;box-shadow:0 12px 28px #0004; }.proof-item small { color:#9b9f9d; }
+    .filter { border-color:#4a4a4a;background:#252525;color:#c3c7c4; }.filter:hover { border-color:#35d995;background:#27332d;color:#e9eeeb; }.filter[aria-pressed="true"] { border-color:#43e7a3;background:#17251e;color:#f2f5f3;box-shadow:0 0 18px #20df911a; }.filter-count,.filter[aria-pressed="true"] .filter-count { color:#53e6a7; }
+    .case-group-title span,.group-count { color:#a6acab; }.group-arrow { border-color:#555;color:#55e9a8; }.case-group[open] > summary .group-arrow { background:#29342e; }
+    .show-projects { border-color:#56e8ac;background:var(--accent-gradient);color:#101713;box-shadow:0 8px 22px #0004,0 0 25px #20df9138,inset 0 1px #ffffff59; }.show-projects:hover { border-color:#8af4c6;box-shadow:0 12px 28px #0004,0 0 34px #20df9154; }.show-projects-count { color:#153526; }.show-projects-icon { border-color:#10171333;background:#ffffff45;color:#102016; }
+    .case { border-color:#424242;background:#252525; }.case:hover { box-shadow:0 16px 34px #0005,0 0 18px #20df9117; }.case-visual,.case:nth-child(n) .case-visual { background:linear-gradient(135deg,#262b29,#343634); }.case-visual::after { border-color:#41e69f7a;background:#202321;color:#57e9aa; }.case-stamp { border-color:#4a514d;background:#202321;color:#e4e8e5; }.case-icon { border-color:#3a996f;color:#56e8aa;background:#202723; }.case-open { color:#56e8aa; }#work .case-note,#work .case-meta { color:#a7adab; }
+    .proof-pending { border-color:#505a54;background:#242a26;color:#abb3ae; }.portrait-card { display:none; }.about-grid { grid-template-columns:1fr; }.about-details div { color:#c4c8c5; }.contact { background:#202020; }
+    @media(max-width:980px) { .portfolio-shell { display:block;padding:16px; }.profile-panel { position:relative;top:auto;min-height:0;display:grid;grid-template-columns:112px minmax(0,1fr);gap:7px 18px;margin-bottom:18px;padding:17px;border-radius:22px; }.profile-photo-wrap { grid-column:1;grid-row:1 / span 4;width:112px;margin:0;border-radius:16px; }.profile-top { grid-column:2;grid-row:1; }.profile-top h2 { font-size:1.3rem; }.profile-role { grid-column:2;grid-row:2;margin:0;align-self:end;font-size:.78rem; }.profile-contact { grid-column:2;grid-row:3;font-size:.7rem; }.profile-bottom { grid-column:2;grid-row:4;margin:0;padding:2px 0 0;font-size:.62rem; }.profile-cta { grid-column:1/-1;min-height:44px;margin-top:5px; }.topline .wrap,.nav,.hero .wrap,.trust .wrap,.section .wrap,.contact .wrap,footer .wrap { width:min(1160px,calc(100% - 32px)); } }
+    @media(max-width:600px) { .portfolio-shell { padding:10px; }.profile-panel { grid-template-columns:82px minmax(0,1fr);gap:6px 13px;padding:13px;border-radius:19px; }.profile-photo-wrap { width:82px;border-radius:13px; }.profile-top h2 { font-size:1.12rem; }.profile-kicker { font-size:.52rem; }.profile-monogram { width:30px;height:30px;font-size:.6rem; }.profile-role { font-size:.68rem; }.profile-contact { font-size:.62rem; }.profile-bottom { font-size:.56rem; }.profile-cta { min-height:41px;font-size:.76rem; }.page-content { overflow:visible; }.hero-art { min-height:0;padding:10px 0 0; }.hero-focus { margin:0; }.scroll-cue { margin-top:18px; }.case-group-title { font-size:1.1rem; }.show-projects { min-height:52px;gap:12px;padding-left:16px;font-size:.78rem; }.show-projects-icon { width:35px;height:35px; } }
+    .case-visual:has(.case-cover) { min-height:260px;padding:0;background:#171b18; }
+    .case-cover { position:absolute;inset:-5px;width:calc(100% + 10px);height:calc(100% + 10px);object-fit:cover;object-position:center;opacity:.78;filter:brightness(.78);background:#171b18;transform:scale(1.01); }
+    .case-visual:has(.case-cover)::before,.case-visual:has(.case-cover)::after,.case-visual:has(.case-cover) .case-stamp { display:none; }
+    .campaign-highlight { position:absolute;z-index:2;top:50%;left:50%;display:flex;align-items:baseline;gap:8px;max-width:calc(100% - 36px);padding:13px 18px;border:1px solid #58e6a6;border-radius:14px;background:rgb(21 30 25 / 91%);color:#f1f5f2;box-shadow:0 10px 30px #0009,0 0 24px #25db9230;transform:translate(-50%,-50%);white-space:nowrap; }
+    .campaign-highlight strong { font:600 clamp(1.25rem,2vw,1.85rem)/1 var(--display);letter-spacing:-.045em; }
+    .campaign-highlight span { color:#c4cec8;font-size:.73rem; }
+    .campaign-highlight small { position:absolute;top:-19px;left:3px;color:#65e9b0;font-size:.56rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase; }
+    .budget-ribbon { display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:30px;margin-top:24px;padding:26px 30px;border:1px solid #3c604e;border-radius:16px;background:radial-gradient(ellipse at 80% 0,#1a674055,transparent 48%),linear-gradient(105deg,#17221b,#203329 55%,#17221b);box-shadow:0 12px 34px #0004,0 0 26px #21db8b14; }
+    .budget-ribbon h3 { margin:3px 0 5px;color:#f2f5f3;font:500 clamp(1.15rem,2vw,1.55rem)/1.2 var(--display);letter-spacing:-.035em; }
+    .budget-ribbon p { max-width:54ch;margin:0;color:#aebbb3;font-size:.72rem; }
+    .budget-total { min-width:190px;padding-left:24px;border-left:1px solid #456252; }
+    .budget-total strong { display:block;color:#f2f6f3;font:600 clamp(1.35rem,2.3vw,2rem)/1.1 var(--display);letter-spacing:-.045em;white-space:nowrap; }
+    .budget-total span { display:block;margin-top:5px;color:#8fe8b9;font-size:.65rem; }
+    .website-overview { margin-top:2px;padding:8px 0 0;border-top:1px solid #3f4742; }
+    .website-overview-intro { display:grid;grid-template-columns:minmax(0,1.1fr) minmax(260px,.9fr);gap:36px;align-items:end;margin:0 0 22px; }
+    .website-overview-intro h4 { margin:0;color:#f1f4f2;font:500 clamp(1.3rem,2.8vw,2rem)/1.12 var(--display);letter-spacing:-.04em; }
+    .website-overview-intro p { margin:0;color:#aab3ae;font-size:.8rem; }
+    .website-client-row { display:grid;grid-template-columns:minmax(210px,.7fr) minmax(0,1.3fr);gap:24px;padding:19px 0;border-top:1px solid #373e3a; }
+    .website-client-name { display:flex;align-items:baseline;gap:12px; }
+    .website-client-name span { color:#52e4a5;font:500 .68rem var(--display); }
+    .website-client-name h4 { margin:0;color:#f0f3f1;font:500 1.05rem var(--display);letter-spacing:-.02em; }
+    .website-client-name small { display:block;margin:5px 0 0 30px;color:#8d9992;font-size:.65rem; }
+    .website-client-row p { margin:0;color:#b8c0bb;font-size:.79rem; }
+    .website-client-row p strong { color:#e8efeb;font-weight:600; }
+    .website-endnote { margin:12px 0 0;color:#8d9992;font-size:.67rem; }
+    @media(max-width:760px) { .budget-ribbon { grid-template-columns:1fr 1fr;gap:18px;padding:22px; }.budget-ribbon>div:first-child { grid-column:1/-1; }.budget-total { min-width:0;padding-left:14px; }.website-overview-intro { grid-template-columns:1fr;gap:10px; }.website-client-row { grid-template-columns:1fr;gap:8px; } }
+    @media(max-width:480px) { .budget-ribbon { grid-template-columns:1fr; }.budget-ribbon>div:first-child { grid-column:auto; }.budget-total { padding-left:0;border-left:0; }.campaign-highlight { white-space:normal; } }
+    .social-collage-case .case-visual { height:260px;min-height:260px;padding:18px 8%;align-items:center;justify-content:center;gap:clamp(8px,1.4vw,20px); }
+    .social-collage-case .case-visual::after { display:none; }
+    .idara-case .case-visual { background:radial-gradient(ellipse at 50% 110%,#946d38 0%,#55432b 38%,#211f1a 78%); }
+    .sbr-case .case-visual { background:radial-gradient(ellipse at 50% 110%,#07547b 0%,#082e48 45%,#071722 82%); }
+    .sky-legal-case .case-visual { background:radial-gradient(ellipse at 50% 110%,#176db0 0%,#102c67 48%,#101b3b 82%); }
+    .social-collage-art { position:relative;width:auto;height:76%;max-width:29%;object-fit:cover;border:1px solid rgb(255 255 255 / 38%);box-shadow:0 12px 28px #0008; }
+    .social-collage-art:first-child { transform:translateY(7px) rotate(-4deg); }
+    .social-collage-art:nth-child(2) { z-index:1;height:94%;transform:translateY(-2px); }
+    .social-collage-art:nth-child(3) { transform:translateY(7px) rotate(4deg); }
+    .idara-case .social-collage-art { border-color:#d3ae6c; }
+    @media(max-width:600px) { .case-visual:has(.case-cover) { min-height:220px; }.social-collage-case .case-visual { height:220px;min-height:220px;padding:14px 7%;gap:8px; }.social-collage-art { height:76%; }.social-collage-art:nth-child(2) { height:94%; } }
+  </style>
+</head>
+<body>
+  <div class="portfolio-shell">
+  <aside class="profile-panel" aria-label="Uzair Chaudhry profile">
+    <div class="profile-top"><div><span class="profile-kicker">PERFORMANCE MARKETER</span><h2>Uzair <span>Chaudhry</span></h2></div><span class="profile-monogram" aria-hidden="true">UC</span></div>
+    <div class="profile-photo-wrap"><img src="Resource/Final%20DP.png" alt="Portrait of Uzair Chaudhry" class="profile-photo"></div>
+    <p class="profile-role">Meta Ads · Social Media · Creative</p>
+    <div class="profile-contact"><a href="mailto:uzairakbarmedia@gmail.com">uzairakbarmedia@gmail.com</a><span>Based in Lahore, Pakistan</span></div>
+    <div class="profile-bottom"><span>© <span id="profile-year"></span> Uzair Chaudhry</span><a href="https://www.linkedin.com/in/uzair-chaudhry-9a3925166/" target="_blank" rel="noopener noreferrer" aria-label="Uzair Chaudhry on LinkedIn">in <span>LinkedIn</span> ↗</a></div>
+    <a class="profile-cta" href="contact.html"><span>Let’s work together</span><span aria-hidden="true">↗</span></a>
+  </aside>
+  <div class="page-content">
+  <div class="topline"><div class="wrap"><span>Independent performance marketing</span><span><strong>Available for select projects</strong> · Remote worldwide</span></div></div>
+  <header>
+    <nav class="nav wrap" aria-label="Main navigation">
+      <a class="intro-chip" href="#home"><span aria-hidden="true">⌂</span> INTRODUCE</a>
+      <div class="nav-links" id="nav-links"><a href="#work">Work</a><a href="#services">What I do</a><a href="#approach">Approach</a><a href="#about">About</a><a href="#faq">FAQ</a></div>
+      <a class="nav-cta" href="contact.html">Let’s talk <span aria-hidden="true">↗</span></a>
+      <button class="menu-toggle" id="menu-toggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="wrap hero-grid">
+        <div data-reveal>
+          <div class="availability">Taking on a small number of projects</div>
+          <div class="eyebrow">Meta Ads · Creative · Digital</div>
+          <h1>Say hi from <span>Uzair,</span><br>performance marketer<br>and creative partner.</h1>
+          <p class="hero-copy">I manage Meta campaigns and bring social media design, video editing, and WordPress work together for brands.</p>
+          <div class="hero-actions"><a class="button" href="#work">Explore my projects <span aria-hidden="true">↓</span></a><a class="button secondary" href="contact.html">Let’s talk <span aria-hidden="true">↗</span></a></div>
+          <div class="hero-note"><span class="hero-note-dot"></span><span>Based in Lahore · Working with clients remotely</span></div>
+        </div>
+        <div class="hero-art" data-reveal>
+          <div class="hero-focus"><span class="hero-focus-label">MY FOCUS</span><div class="hero-focus-line"><b>01</b><span>Paid campaigns</span><small>Meta Ads · Lead generation · E-commerce</small></div><div class="hero-focus-line"><b>02</b><span>Social-first creative</span><small>Graphic design · Video editing</small></div><div class="hero-focus-line"><b>03</b><span>Web & e-commerce</span><small>WordPress · WooCommerce</small></div></div>
+          <a class="scroll-cue" href="#work" aria-label="Scroll to selected work"><span>SCROLL TO EXPLORE</span><b aria-hidden="true">↓</b></a>
+        </div>
+      </div>
+    </section>
+
+    <div class="trust"><div class="wrap trust-inner"><span class="trust-label">Core skills and services</span><div class="platforms"><span>Meta Ads</span><span>Social media design</span><span>Video editing</span><span>WordPress</span></div></div></div>
+
+    <section class="section" aria-labelledby="proof-title">
+      <div class="wrap" data-reveal>
+        <div class="section-head"><div><div class="eyebrow">Experience, with context</div><h2 id="proof-title">Work across campaigns, creative, and delivery.</h2></div><p>A snapshot of the teams, platforms, and project work reflected in my professional experience.</p></div>
+        <div class="proof-strip">
+          <div class="proof-item"><strong>Since 2023</strong><span>Digital marketing and creative operations</span><small>Professional experience</small></div>
+          <div class="proof-item"><strong>Up to 5</strong><span>Specialists coordinated at CLANN SOCIAL MEDIA</span><small>Cross-functional team</small></div>
+          <div class="proof-item"><strong>3-person</strong><span>Creative and technical team at KNOX SOCIAL</span><small>Current role</small></div>
+          <div class="proof-item"><strong>1 store</strong><span>WooCommerce shop independently developed</span><small>WordPress and Elementor</small></div>
+        </div>
+        <div class="budget-ribbon" aria-label="Campaign budget management experience">
+          <div><div class="eyebrow">Estimated campaign budget managed</div><h3>Budgets managed across multi-campaign accounts.</h3><p>Approximately Rs 2.4M across selected, screenshot-verified Meta campaigns for Value Point.pk, Sky Legal, and Hi Look Furniture. Individual campaign spend and results are shown in their case pages; UK campaign spend remains listed separately in GBP.</p></div>
+          <div class="budget-total"><strong>≈ Rs 2.4M</strong><span>Estimated selected campaign spend</span></div>
+          <div class="budget-total"><strong>3 brands</strong><span>Value Point.pk · Sky Legal · Hi Look</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="work" aria-labelledby="work-title">
+      <div class="wrap">
+        <div class="section-head" data-reveal><div><div class="eyebrow">Selected work & experience</div><h2 id="work-title">Campaigns, clients, and creative work.</h2></div><p>A broader view of the brands I’ve supported: Meta Ads, social media posts, video editing, and web and e-commerce work.</p></div>
+        <div class="filters" role="group" aria-label="Portfolio categories" data-reveal><button class="filter" aria-pressed="true" data-filter="all">All work <span class="filter-count">15 projects</span></button><button class="filter" aria-pressed="false" data-filter="campaigns">Meta Ads <span class="filter-count">4 projects</span></button><button class="filter" aria-pressed="false" data-filter="creative">Social media posts <span class="filter-count">6 projects</span></button><button class="filter" aria-pressed="false" data-filter="video">Video editing <span class="filter-count">12 clips</span></button><button class="filter" aria-pressed="false" data-filter="web">Web & e-commerce <span class="filter-count">4 client projects</span></button></div>
+
+        <details class="case-group" id="campaigns" data-work-group="campaigns" open><summary><h3 class="case-group-title">Meta Ads & paid campaigns <span>Meta Ads first, then Google Ads</span></h3><span class="group-count">4 projects</span><span class="group-arrow" aria-hidden="true">⌄</span></summary><div class="case-grid" id="campaign-projects">
+          <a class="case" href="project.html?project=sky-legal&amp;view=campaigns" data-reveal><div class="case-visual" data-mark="SL"><img class="case-cover" src="Resource/portfolio-proof/sky-legal-campaign-3187-messages.png" alt="Sky Legal Ads Manager screenshot with selected messaging campaign result highlighted"><i class="campaign-row-focus" style="--row-top:72%;--row-height:7%"></i><div class="campaign-highlight"><small>Selected Meta result</small><strong>3,187</strong><span>conversations · Rs 39.11 each</span></div><span class="case-stamp">SKY LEGAL · META ADS</span></div><div class="case-body"><div class="case-meta"><span>Pakistan · 2023–2025</span><span>Visa services</span></div><h3>Sky Legal</h3><p>Multiple lead and messaging campaigns, including 3,187 and 1,054 messaging conversations. Open the campaign view for the original screenshots and row-by-row results.</p><span class="case-open">View all Sky Legal campaign proof <span aria-hidden="true">↗</span></span></div></a>
+          <a class="case" href="project.html?project=books-toys" data-reveal><div class="case-visual" data-mark="VP"><img class="case-cover" src="Resource/portfolio-proof/value-point-campaigns-02.png" alt="Value Point Ads Manager table with weak test rows blurred and the 4,316-lead campaign highlighted"><i class="campaign-row-blur" style="--row-top:67%;--row-height:7.5%"></i><i class="campaign-row-blur" style="--row-top:82%;--row-height:7.5%"></i><i class="campaign-row-focus" style="--row-top:60%;--row-height:7.5%"></i><div class="campaign-highlight"><small>Selected result</small><strong>4,316</strong><span>leads · Rs 97.17 each</span></div><span class="case-stamp">VALUE POINT.PK · META ADS</span></div><div class="case-body"><div class="case-meta"><span>Pakistan · Since 2022</span><span>Books & educational products</span></div><h3>Value Point.pk</h3><p>Owned and managed this books-and-toys e-commerce brand since 2022. The highlighted campaign generated 4,316 leads at Rs 97.17 each; other campaign rows stay obscured.</p><span class="case-open">View selected campaign proof <span aria-hidden="true">↗</span></span></div></a>
+          <a class="case" href="project.html?project=cornwall-healthcare" data-reveal><div class="case-visual" data-mark="CH"><img class="case-cover" src="Resource/portfolio-proof/healthcare-campaign-48-leads.png" alt="Cornwall HealthCare Ads Manager table with the no-result website campaign row blurred and the 48-lead campaign highlighted"><i class="campaign-row-blur" style="--row-top:67%;--row-height:8%"></i><i class="campaign-row-focus" style="--row-top:59%;--row-height:8%"></i><div class="campaign-highlight"><small>Selected result</small><strong>48</strong><span>form leads · £7.24 each</span></div><span class="case-stamp">META ADS · LEAD GENERATION</span></div><div class="case-body"><div class="case-meta"><span>UK · CLANN client</span><span>Healthcare</span></div><h3>Cornwall HealthCare</h3><p>Selected Facebook lead campaign delivered 48 form leads at £7.24 each. Open the project to see the complete campaign screenshots and verified result rows.</p><span class="case-open">View selected campaign proof <span aria-hidden="true">↗</span></span></div></a>
+          <a class="case" href="project.html?project=high-look-furniture" data-reveal><div class="case-visual" data-mark="HL"><img class="case-cover" src="Resource/portfolio-proof/hi-look-message-campaign-two.png" alt="Hi Look Furniture Ads Manager table with unrelated test rows blurred and the selected campaign outlined"><i class="campaign-row-blur" style="--row-top:44%;--row-height:7%"></i><i class="campaign-row-blur" style="--row-top:50%;--row-height:6%"></i><i class="campaign-row-blur" style="--row-top:58%;--row-height:7%"></i><i class="campaign-row-blur" style="--row-top:76%;--row-height:7%"></i><i class="campaign-row-blur" style="--row-top:82%;--row-height:7%"></i><i class="campaign-row-blur" style="--row-top:89%;--row-height:6%"></i><i class="campaign-row-focus" style="--row-top:69%;--row-height:7%"></i><div class="campaign-highlight"><small>Best reported outcome</small><strong>15</strong><span>confirmed orders · 27–33 messages</span></div><span class="case-stamp">HI LOOK FURNITURE · TWO CAMPAIGNS</span></div><div class="case-body"><div class="case-meta"><span>UK · CLANN client</span><span>Furniture</span></div><h3>Hi Look Furniture</h3><p>Two one-month message campaigns. You report 12 and 15 confirmed orders and 25–30 and 27–33 customer messages; all order and message counts are labelled as client-reported.</p><span class="case-open">View selected campaign proof <span aria-hidden="true">↗</span></span></div></a>
+        </div></details>
+        <details class="case-group" id="creative" data-work-group="creative" open><summary><h3 class="case-group-title">Social media posts <span>Brand-specific content and design</span></h3><span class="group-count">6 projects</span><span class="group-arrow" aria-hidden="true">⌄</span></summary><div class="case-grid" id="creative-projects">
+          <a class="case idara-case social-collage-case" href="project.html?project=idara&amp;view=social" data-reveal><div class="case-visual" role="img" aria-label="A horizontal showcase of three Idara Publication social designs"><img class="social-collage-art" src="Resource/Idara/drive-download-20261127T174744Z-1-001/1.png" alt=""><img class="social-collage-art" src="Resource/Idara/drive-download-20261127T174744Z-1-001/2.png" alt=""><img class="social-collage-art" src="Resource/Idara/drive-download-20261127T174744Z-1-001/3%20%281%29.png" alt=""></div><div class="case-body"><div class="case-meta"><span>Current agency · since Nov 2025</span><span>Publishing</span></div><h3>Idara Publication</h3><p>70 post designs and 13 motion samples, including Quran and educational book promotions. Post artwork and motion work are shown separately.</p><span class="case-open">View social and motion work <span aria-hidden="true">↗</span></span></div></a>
+          <a class="case sbr-case social-collage-case" href="project.html?project=sbr-jobs&amp;view=social" data-reveal><div class="case-visual" role="img" aria-label="A horizontal showcase of three Silicon Beach Recruiter social designs"><img class="social-collage-art" src="Resource/SBR/Screenshot%202026-11-27%20043621.png" alt=""><img class="social-collage-art" src="Resource/SBR/Screenshot%202026-11-27%20043655.png" alt=""><img class="social-collage-art" src="Resource/SBR/Screenshot%202026-11-27%20043706.png" alt=""></div><div class="case-body"><div class="case-meta"><span>US-based client</span><span>Recruitment</span></div><h3>SBR Jobs</h3><p>11 distinct post designs for Silicon Beach Recruiter, covering hiring, employer positioning, recruitment insights, and job alerts.</p><span class="case-open">View social creative <span aria-hidden="true">↗</span></span></div></a>
+          <a class="case case-extra sky-legal-case social-collage-case" href="project.html?project=sky-legal&amp;view=social" data-reveal><div class="case-visual" role="img" aria-label="A horizontal showcase of three Sky Legal social designs"><img class="social-collage-art" src="Resource/Skylegal%20Work/500387197_122136406922754550_2346686823912366185_n.jpg" alt=""><img class="social-collage-art" src="Resource/Skylegal%20Work/518312783_122146682666754550_1317638876221459390_n.jpg" alt=""><img class="social-collage-art" src="Resource/Skylegal%20Work/524707640_122149748810754550_956694266855391165_n.jpg" alt=""></div><div class="case-body"><div class="case-meta"><span>Pakistan · 2023–2025</span><span>Visa services</span></div><h3>Sky Legal</h3><p>Organic social posts, ten paid ad creatives, selected Meta lead and messaging campaigns, and website direction. Open one project page to explore all Sky Legal work.</p><span class="case-open">View all Sky Legal work <span aria-hidden="true">↗</span></span></div></a>
+          <a class="case case-extra ugc-case social-collage-case" href="project.html?project=urfat-green-city&amp;view=social" data-reveal><div class="case-visual" role="img" aria-label="Urfat Green City social media artwork showcase"><img class="social-collage-art" src="Resource/UGC/Screenshot%202026-12-01%20005409.png" alt=""><img class="social-collage-art" src="Resource/UGC/Screenshot%202026-12-01%20011909.png" alt=""><img class="social-collage-art" src="Resource/UGC/Screenshot%202026-12-01%20011920.png" alt=""></div><div class="case-body"><div class="case-meta"><span>KNOX SOCIAL · current client</span><span>Real estate · UGC</span></div><h3>Urfat Green City</h3><p>Social content for the UGC brand, presented through original campaign and community artwork. Browse all ten supplied designs in the project gallery.</p><span class="case-open">View UGC social work <span aria-hidden="true">↗</span></span></div></a>
+          
+          <a class="case case-extra" href="project.html?project=clann" data-reveal><div class="case-visual" data-mark="CL"><span class="case-stamp">AGENCY · TEAM & TRAFFIC OPERATIONS</span></div><div class="case-body"><div class="case-meta"><span>Co-founded agency · 2023–2025*</span><span>Operations</span></div><h3>CLANN Social Media</h3><p>Co-founded with a friend; managed traffic planning and coordinated a team including a video editor, WordPress developer, and SEO specialist.</p><span class="case-open">View experience <span aria-hidden="true">↗</span></span></div></a>
+          <a class="case case-extra" href="project.html?project=current-agency" data-reveal><div class="case-visual" data-mark="KX"><span class="case-stamp">KNOX SOCIAL · CREATIVE OPERATIONS</span></div><div class="case-body"><div class="case-meta"><span>Nov 2025–present</span><span>Team delivery</span></div><h3>KNOX SOCIAL & team work</h3><p>Supervise content delivery for Idara Publication and Urfat Green City with a three-person creative and technical team. The work shown here reflects active client brands only.</p><span class="case-open">View team experience <span aria-hidden="true">↗</span></span></div></a>
+        </div><button class="show-projects" type="button" data-show-all="Load more projects" data-show-count="4 more projects" aria-controls="creative-projects" aria-expanded="false"><span class="show-projects-label">Load more projects</span><span class="show-projects-count">4 more projects</span><span class="show-projects-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></span></button></details>
+
+
+        <details class="case-group" id="video-editing" data-work-group="video" open><summary><h3 class="case-group-title">Video editing <span>Original edits, arranged by aspect ratio</span></h3><span class="group-count">12 unique clips</span><span class="group-arrow" aria-hidden="true">⌄</span></summary>
+          <section class="video-format" aria-labelledby="video-vertical-title"><div class="video-format-head"><h4 id="video-vertical-title">Vertical video · 9:16</h4><span>3 clips · full-height previews</span></div><div class="case-grid video-grid video-grid-vertical">
+            <article class="video-sample" data-reveal><video controls preload="none" playsinline poster="Resource/Video%20Editing/posters/video-edit-01.png" aria-label="Vertical video editing sample 01"><source src="Resource/Video%20Editing/01%20This%20is%20first%20episode%20of%20a%20story.mp4" type="video/mp4"></video><div class="video-sample-caption"><strong>Video edit 01</strong><span>9:16 · Original work</span></div></article>
+            <article class="video-sample" data-reveal><video controls preload="none" playsinline poster="Resource/Video%20Editing/posters/video-edit-03.png" aria-label="Vertical video editing sample 03"><source src="Resource/Video%20Editing/Ameer%20Kalsoom%20%285%29.mp4" type="video/mp4"></video><div class="video-sample-caption"><strong>Video edit 03</strong><span>9:16 · Original work</span></div></article>
+            <article class="video-sample" data-reveal><video controls preload="none" playsinline poster="Resource/Video%20Editing/posters/video-edit-10.png" aria-label="Vertical video editing sample 10"><source src="Resource/Video%20Editing/Noor%20Ul%20Hassan.mp4" type="video/mp4"></video><div class="video-sample-caption"><strong>Video edit 10</strong><span>9:16 · Original work</span></div></article>
+          </div></section>
+          <section class="video-format" aria-labelledby="video-landscape-title"><div class="video-format-head"><h4 id="video-landscape-title">Landscape video · 16:9</h4><span>2 clips</span></div><div class="case-grid video-grid video-grid-landscape">
+            <article class="video-sample" data-reveal><video controls preload="none" playsinline poster="Resource/Video%20Editing/posters/video-edit-02.png" aria-label="Landscape video editing sample 02"><source src="Resource/Video%20Editing/Aalam%20Bibi%20Trust%20School.mp4" type="video/mp4"></video><div class="video-sample-caption"><strong>Video edit 02</strong><span>16:9 · Original work</span></div></article>
+            <article class="video-sample" data-reveal><video controls preload="none" playsinline poster="Resource/Video%20Editing/posters/video-edit-05.png" aria-label="Landscape video editing sample 05"><source src="Resource/Video%20Editing/Beejaan%27s.mp4" type="video/mp4"></video><div class="video-sample-caption"><strong>Video edit 05</strong><span>16:9 · Original work</span></div></article>
+          </div></section>
+          <section class="video-format" aria-labelledby="video-portrait-title"><div class="video-format-head"><h4 id="video-portrait-title">Portrait social edits · 4:5</h4><span>6 clips</span></div><div class="case-grid video-grid video-grid-portrait" id="video-projects">
+            <article class="video-sample" data-reveal><video controls preload="none" playsinline poster="Resource/Video%20Editing/posters/video-edit-04.png" aria-label="Portrait video editing sample 04"><source src="Resource/Video%20Editing/Animation%20Zia%20Food.mp4" type="video/mp4"></video><div class="video-sample-caption"><strong>Video edit 04</strong><span>4:5 · Original work</span></div></article>
+            <article class="video-sample" data-reveal><video controls preload="none" playsinline poster="Resource/Video%20Editing/posters/video-edit-06.png" aria-label="Portrait video editing sample 06"><source src="Resource/Video%20Editing/BIC%20Animation%2001.mp4" type="video/mp4"></video><div class="video-sample-caption"><strong>Video edit 06</strong><span>4:5 · Original work</span></div></article>
+            <article class="video-sample" data-reveal><video controls preload="none" playsinline poster="Resource/Video%20Editing/posters/video-edit-07.png" aria-label="Portrait video editing sample 07"><source src="Resource/Video%20Editing/BIC%20Animation%2004.mp4" type="video/mp4"></video><div class="video-sample-caption"><strong>Video edit 07</strong><span>4:5 · Original work</span></div></article>
+            <article class="video-sample" data-reveal><video controls preload="none" playsinline poster="Resource/Video%20Editing/posters/video-edit-08.png" aria-label="Portrait video editing sample 08"><source src="Resource/Video%20Editing/BIC%20Animation%2005.mp4" type="video/mp4"></video><div class="video-sample-caption"><strong>Video edit 08</strong><span>4:5 · Original work</span></div></article>
+            <article class="video-sample case-extra" data-reveal><video controls preload="none" playsinline poster="Resource/Video%20Editing/posters/video-edit-09.png" aria-label="Portrait video editing sample 09"><source src="Resource/Video%20Editing/BIC%20Animation%2006.mp4" type="video/mp4"></video><div class="video-sample-caption"><strong>Video edit 09</strong><span>4:5 · Original work</span></div></article>
+            <article class="video-sample case-extra" data-reveal><video controls preload="none" playsinline poster="Resource/Video%20Editing/posters/video-edit-11.png" aria-label="Portrait video editing sample 11"><source src="Resource/Video%20Editing/R2H%2004%20Animation.mp4" type="video/mp4"></video><div class="video-sample-caption"><strong>Video edit 11</strong><span>4:5 · Original work</span></div></article>
+          </div><button class="show-projects" type="button" data-show-all="Show all 4:5 videos" data-show-count="2 more videos" aria-controls="video-projects" aria-expanded="false"><span class="show-projects-label">Show all 4:5 videos</span><span class="show-projects-count">2 more videos</span><span class="show-projects-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></span></button></section>
+          <section class="video-format" aria-labelledby="video-square-title"><div class="video-format-head"><h4 id="video-square-title">Square video · 1:1</h4><span>1 clip</span></div><div class="case-grid video-grid video-grid-square">
+            <article class="video-sample" data-reveal><video controls preload="none" playsinline poster="Resource/Video%20Editing/posters/video-edit-12.png" aria-label="Square video editing sample 12"><source src="Resource/Video%20Editing/Sohail%20Ahmed%20%282%29.mp4" type="video/mp4"></video><div class="video-sample-caption"><strong>Video edit 12</strong><span>1:1 · Original work</span></div></article>
+          </div></section>
+        </details>
+        <details class="case-group" id="web" data-work-group="web" open><summary><h3 class="case-group-title">Web & e-commerce <span>WooCommerce builds and website delivery</span></h3><span class="group-count">4 client projects</span><span class="group-arrow" aria-hidden="true">⌄</span></summary><div class="website-overview" id="web-projects">
+          <div class="website-overview-intro"><h4>Store work, explained by role and delivery.</h4><p>Website links and screenshot tiles are left out here. These entries focus on the actual build responsibilities, platform work, and team supervision behind each client project.</p></div>
+          <article class="website-client-row"><div><div class="website-client-name"><span>01</span><h4>Value Point.pk</h4></div><small>Independent books & toys store · since 2022</small></div><p><strong>Store setup and ongoing ownership.</strong> Set up and manage the WooCommerce store, organize books and toys for browsing, maintain the product range, and connect store activity with the brand’s Meta campaign work.</p></article>
+          <article class="website-client-row"><div><div class="website-client-name"><span>02</span><h4>Sky Legal</h4></div><small>Pakistan · visa services</small></div><p><strong>Brand direction with a supervised WordPress build.</strong> Set the site’s visual mood and page hierarchy, then supervised the team WordPress developer through page design and delivery so the web experience stayed aligned with the brand.</p></article>
+          <article class="website-client-row"><div><div class="website-client-name"><span>03</span><h4>ETA London</h4></div><small>United Kingdom · client website</small></div><p><strong>Website presentation and delivery oversight.</strong> Coordinated the site’s page structure, brand presentation, and responsive experience as part of the client website work.</p></article>
+          <article class="website-client-row"><div><div class="website-client-name"><span>04</span><h4>AK Decoration Online Store</h4></div><small>Online retail · Pakistan</small></div><p><strong>Website design completed independently.</strong> Designed the storefront and arranged the product presentation and browsing flow for the online range, without relying on a currently live website link.</p></article>
+          <p class="website-endnote">The portfolio describes completed scope and supervision; no unavailable live links, screenshots, or unsupported performance claims are shown.</p>
+        </div></details>
+        <p class="case-note">Campaign metrics are shown when supported by screenshots. Conversations and orders not tracked by Ads Manager are clearly labelled as client-reported.</p>
+      </div>
+    </section>
+
+    <section class="section" id="services" aria-labelledby="services-title">
+      <div class="wrap"><div class="section-head" data-reveal><div><div class="eyebrow">Ways to work together</div><h2 id="services-title">Creative skills, built for business.</h2></div><p>Meta Ads is my primary advertising platform, supported by social media design, video editing, and WordPress development. My Google Ads experience is limited to one campaign.</p></div>
+        <div class="services-grid">
+          <article class="service service-meta" data-reveal><div class="service-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M2.8 12c1.6-3.7 3.5-6 5.5-6 3.1 0 4.4 10 7.4 10 1.9 0 3.7-2 5.5-6-1.8-3.7-3.6-6-5.5-6-3 0-4.3 10-7.4 10-2 0-3.9-2.3-5.5-6Z"/></svg></div><h3>Meta Ads</h3><p>Campaign setup and management for Facebook and Instagram, built around a clear audience and objective.</p><ul><li>Campaign and audience setup</li><li>Creative and placement testing</li><li>Performance monitoring</li></ul></article>
+          <article class="service service-design" data-reveal><div class="service-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m4 17.5 10.8-10.8a2.1 2.1 0 0 1 3 3L7 20.5 3 21l1-3.5Z"/><path d="m13.5 8 3 3M4 4h5M4 8h3"/></svg></div><h3>Graphic design</h3><p>Clear, on-brand visuals for social channels, campaigns, and everyday communication.</p><ul><li>Social media posts</li><li>Ad creatives and variations</li><li>Branded digital graphics</li></ul></article>
+          <article class="service service-video" data-reveal><div class="service-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 7h13v12H3zM16 11l5-3v10l-5-3"/><path d="M6 4h3M12 4h3"/></svg></div><h3>Video editing</h3><p>Polished edits that make short-form and social video easier to watch and understand.</p><ul><li>Reels and short-form edits</li><li>Captions and pacing</li><li>Social video versions</li></ul></article>
+          <article class="service service-wordpress" data-reveal><div class="service-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m5.5 7.5 3.2 9 3.1-6 3.2 6 3.5-9"/></svg></div><h3>WordPress development</h3><p>Professional WordPress pages that present your business clearly across screen sizes.</p><ul><li>WordPress page builds</li><li>Responsive layout updates</li><li>Content and visual refinements</li></ul></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="approach" aria-labelledby="approach-title"><div class="wrap"><div class="section-head" data-reveal><div><div class="eyebrow">A grounded process</div><h2 id="approach-title">From first look to better decisions.</h2></div><p>No mystery dashboards. A collaborative rhythm that keeps the goal, the evidence, and the next move visible.</p></div>
+      <div class="process" data-reveal>
+        <article class="step"><span class="step-num">01 / Understand</span><h3>Get close to the business</h3><p>Learn the offer, audience, economics, and what a good outcome means to you.</p></article>
+        <article class="step"><span class="step-num">02 / Measure</span><h3>Make the signal reliable</h3><p>Check conversion tracking and agree on the numbers that guide decisions.</p></article>
+        <article class="step"><span class="step-num">03 / Test</span><h3>Turn ideas into learning</h3><p>Prioritize a clear set of tests across intent, creative, landing pages, and budget.</p></article>
+        <article class="step"><span class="step-num">04 / Improve</span><h3>Scale what holds up</h3><p>Review outcomes together, share what changed, and plan the next iteration.</p></article>
+      </div>
+    </div></section>
+
+    <section class="section" id="about" aria-labelledby="about-title"><div class="wrap about-grid">
+      <div class="portrait-card" data-reveal><img class="portrait-image" src="Resource/Final%20DP.png" alt="Portrait of Uzair Chaudhry"></div>
+      <div class="about-copy" data-reveal><div class="eyebrow">A little about me</div><h2 id="about-title">Digital marketing, creative work, and team delivery.</h2><p>I’m Uzair Chaudhry, a Lahore-based digital marketing and creative operations professional. My hands-on work spans Meta Ads, social media campaigns, graphic design, video production, and WordPress.</p><p>At KNOX SOCIAL, I coordinate client briefs and creative delivery across a three-member creative and technical team, assigning work to designers, video editors, and developers. Previously, at CLANN SOCIAL MEDIA, I managed Meta Ads campaigns for local and international clients, including the UK, and coordinated agency operations across teams of up to five specialists. I’ve also independently built a WooCommerce store using WordPress and Elementor.</p><div class="about-details"><div><b>Based in</b>Lahore, Pakistan · Remote</div><div><b>Experience</b>Digital marketing & creative operations · 2023–present</div><div><b>Best fit</b>Agencies and businesses seeking Meta Ads and creative production</div><div><b>Education</b>BS Computer Science · University of South Asia</div><div><b>Languages</b>Urdu (native) · English (working proficiency)</div></div></div>
+    </div></section>
+
+    <section class="section" id="faq" aria-labelledby="faq-title"><div class="wrap"><div class="section-head" data-reveal><div><div class="eyebrow">A few useful details</div><h2 id="faq-title">Questions clients ask.</h2></div><p>Make these answers reflect how you actually work, your availability, and the clients you support.</p></div>
+      <div class="faq-list" data-reveal>
+        <details><summary>What kinds of businesses have you supported?</summary><p>My experience includes healthcare, immigration, real estate, recruitment, clothing, hair care, perfume, education, bags, jewellery, and retail, supporting both local and international clients.</p></details>
+        <details><summary>What Meta Ads work have you handled?</summary><p>I’ve set up and managed Meta Ads campaigns, including audience targeting, budget allocation, campaign monitoring, and coordination of creative assets with client objectives.</p></details>
+        <details><summary>Can you build a WordPress e-commerce store?</summary><p>I have managed Value Point.pk’s WooCommerce store since 2022 and independently designed the AK Decoration Online Store. I also supervised the team WordPress developer on Sky Legal’s website. The portfolio lists each project scope without relying on unavailable live links.</p></details>
+        <details><summary>What do you need to get started?</summary><p>Share your project brief, the audience you want to reach, the services you need, and your preferred timeline. I can then outline the relevant campaign, creative, or website work.</p></details>
+      </div>
+    </div></section>
+
+    <section class="contact" id="contact"><div class="wrap contact-card" data-reveal><div><div class="eyebrow">Have a project in mind?</div><h2>Let’s make something people remember.</h2><p>Tell me what you’re working on and what kind of support you need. I’d be glad to hear about your project.</p></div><div class="contact-actions"><a class="button" href="contact.html">Contact Uzair <span aria-hidden="true">↗</span></a><a class="button secondary" href="#work">See selected work <span aria-hidden="true">↑</span></a></div></div></section>
+  </main>
+  <footer><div class="wrap footer-inner"><a class="brand" href="#home"><span class="brand-mark">UC</span><span class="brand-name">Uzair <em>Chaudhry</em></span></a><span>© <span id="year"></span> Uzair Chaudhry. Creative work with a clear purpose.</span><div class="footer-links"><a href="#work">Work</a><a href="#about">About</a><a href="contact.html">Contact</a><a href="contact.html#linkedin">LinkedIn ↗</a></div></div></footer>
+  </div>
+  </div>
+  <script>
+    const menuButton = document.querySelector('#menu-toggle');
+    const menu = document.querySelector('#nav-links');
+    menuButton.addEventListener('click', () => {
+      const open = menu.classList.toggle('open');
+      menuButton.setAttribute('aria-expanded', String(open));
+      menuButton.textContent = open ? '×' : '☰';
+    });
+    menu.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+      menu.classList.remove('open');
+      menuButton.setAttribute('aria-expanded', 'false');
+      menuButton.textContent = '☰';
+    }));
+
+    document.querySelectorAll('.filter').forEach(button => button.addEventListener('click', () => {
+      document.querySelectorAll('.filter').forEach(filter => filter.setAttribute('aria-pressed', String(filter === button)));
+      document.querySelectorAll('[data-work-group]').forEach(group => {
+        const matches = button.dataset.filter === 'all' || group.dataset.workGroup === button.dataset.filter;
+        group.hidden = !matches;
+        if (matches && button.dataset.filter !== 'all') group.open = true;
+      });
+      const target = button.dataset.filter === 'all' ? document.querySelector('#work') : document.querySelector(`[data-work-group="${button.dataset.filter}"]`);
+      target?.scrollIntoView({ behavior: 'smooth', block: button.dataset.filter === 'all' ? 'start' : 'start' });
+    }));
+
+    document.querySelectorAll('.show-projects').forEach(button => button.addEventListener('click', () => {
+      const grid = document.getElementById(button.getAttribute('aria-controls'));
+      if (!grid) return;
+      const expanded = button.getAttribute('aria-expanded') !== 'true';
+      button.setAttribute('aria-expanded', String(expanded));
+      grid.dataset.expanded = String(expanded);
+      button.querySelector('.show-projects-label').textContent = expanded ? 'Show fewer projects' : button.dataset.showAll;
+      button.querySelector('.show-projects-count').textContent = expanded ? 'Collapse list' : button.dataset.showCount;
+    }));
+
+    document.querySelector('#year').textContent = new Date().getFullYear();
+    document.querySelector('#profile-year').textContent = new Date().getFullYear();
+    if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const reveal = new IntersectionObserver(entries => entries.forEach(entry => {
+        if (entry.isIntersecting) { entry.target.classList.add('visible'); reveal.unobserve(entry.target); }
+      }), { threshold: 0.12 });
+      document.querySelectorAll('[data-reveal]').forEach(item => reveal.observe(item));
+    } else document.querySelectorAll('[data-reveal]').forEach(item => item.classList.add('visible'));
+  </script>
+</body>
+</html>
